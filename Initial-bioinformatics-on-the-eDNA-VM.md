@@ -138,3 +138,27 @@ Unzip those trimmed files for analysis in DADA2 (accessed through R). (DADA2 exp
 
 Start up the RStudio VM interface by typing ```http://161.55.97.134:8787/``` into the browser.
 
+
+## BLAST
+
+```
+(base) [diana.baetscher@akc0ss-vu-134 csv_outputs]$ nohup blastn -db nt -query MiFish_ASV_seqtab_nochim.csv -perc_identity 96 -qcov_hsp_perc 100 -num_threads 10 -out MiFish_ASV_blast.out -outfmt "6 qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore sscinames staxids"
+```
+
+And taxonkit for getting the taxonomic lineage for the BLAST search results:
+
+```
+[diana.baetscher@akc0ss-vu-134 csv_outputs]$ conda activate cutadaptenv
+(cutadaptenv) [diana.baetscher@akc0ss-vu-134 csv_outputs]$ taxonkit reformat MiFish_ASV_blast.out -i 14 -d "/" > MiFish_96perc_taxlineage.txt
+
+# output warnings:
+17:49:19.610 [WARN] failed to query the TaxId of: 9606. Possible reasons:
+17:49:19.610 [WARN]   1) the lineage were produced with different taxonomy data files, please re-run taxonkit lineage;
+17:49:19.610 [WARN]   2) some taxon names contain delimiter (/), please re-run taxonkit lineage and taxonkit reformat with different flag value of -d, e.g., -d "/"
+
+```
+
+But, it generated a file, so we'll see if it's complete or we find issues along the way.
+
+
+
