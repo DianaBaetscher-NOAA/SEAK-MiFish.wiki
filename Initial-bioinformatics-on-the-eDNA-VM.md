@@ -149,7 +149,12 @@ And taxonkit for getting the taxonomic lineage for the BLAST search results:
 
 ```
 [diana.baetscher@akc0ss-vu-134 csv_outputs]$ conda activate cutadaptenv
-(cutadaptenv) [diana.baetscher@akc0ss-vu-134 csv_outputs]$ taxonkit reformat MiFish_ASV_blast.out -i 14 -d "/" > MiFish_96perc_taxlineage.txt
+cat MiFish_ASV_blast.out | taxonkit lineage -c -i 14 > MiFish_96perc_taxlineage.txt
+
+(cutadaptenv) [diana.baetscher@akc0ss-vu-134 csv_outputs]$ taxonkit reformat MiFish_96perc_taxlineage.txt -i 16 > MiFish_96perc_shorttaxlineage.txt
+
+
+
 
 # output warnings:
 17:49:19.610 [WARN] failed to query the TaxId of: 9606. Possible reasons:
