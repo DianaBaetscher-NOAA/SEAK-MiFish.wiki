@@ -154,16 +154,11 @@ cat MiFish_ASV_blast.out | taxonkit lineage -c -i 14 > MiFish_96perc_taxlineage.
 (cutadaptenv) [diana.baetscher@akc0ss-vu-134 csv_outputs]$ taxonkit reformat MiFish_96perc_taxlineage.txt -i 16 > MiFish_96perc_shorttaxlineage.txt
 
 
-
-
-# output warnings:
-17:49:19.610 [WARN] failed to query the TaxId of: 9606. Possible reasons:
-17:49:19.610 [WARN]   1) the lineage were produced with different taxonomy data files, please re-run taxonkit lineage;
-17:49:19.610 [WARN]   2) some taxon names contain delimiter (/), please re-run taxonkit lineage and taxonkit reformat with different flag value of -d, e.g., -d "/"
-
 ```
 
-But, it generated a file, so we'll see if it's complete or we find issues along the way.
+Somehow the final ASV (# 575) dropped out in the blastn search. I'm wondering if it has something to do with the file format? So I output that file again, which looks identical to the prior one, but named it `LiaUniqueSeqs.fasta` and will try running that through blast. I confirmed by manually checking NCBI that the ASV sequence for #575 is for three-spine stickleback. For what that's worth. ASV_574 matches up with the blast output (Homo sapiens).
 
+```
+nohup blastn -db nt -query LiaUniqueSeqs.fasta -perc_identity 96 -qcov_hsp_perc 100 -num_threads 10 -out LiaUniquesBlast.out -outfmt "6 qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore sscinames staxids"
 
-
+```
