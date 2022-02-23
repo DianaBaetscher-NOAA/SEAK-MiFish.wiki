@@ -162,3 +162,4 @@ Somehow the final ASV (# 575) dropped out in the blastn search. I'm wondering if
 nohup blastn -db nt -query LiaUniqueSeqs.fasta -perc_identity 96 -qcov_hsp_perc 100 -num_threads 10 -out LiaUniquesBlast.out -outfmt "6 qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore sscinames staxids"
 
 ```
+Okay, confirmed by manually blasting that sequence on NCBI: it is only a 93% identity match to three-spined stickleback... so it's below our blast filtering criterion, and therefore, is dropped at this stage.
